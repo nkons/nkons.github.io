@@ -17,6 +17,14 @@ timezone: Europe/London
 # Unfinished posts go in _drafts/ and are never published.
 permalink: /posts/:title/
 
+# Keep the Google Search Console verification file out of the sitemap.
+# Don't delete the file itself: Google re-checks it to keep the site verified.
+defaults:
+  - scope:
+      path: "google38e1ac16fcbd0fba.html"
+    values:
+      sitemap: false
+
 markdown: kramdown
 plugins:
   - jekyll-feed
