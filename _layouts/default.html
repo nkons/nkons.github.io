@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }} homepage{% endif %}</title>
+	{%- assign description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
+	<meta name="description" content="{{ description | escape }}">
+	<link rel="canonical" href="{{ page.url | absolute_url }}">
+
+	<!-- Link previews (LinkedIn, Facebook, X and others) -->
+	<meta property="og:site_name" content="{{ site.title | escape }}">
+	<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+	<meta property="og:description" content="{{ description | escape }}">
+	<meta property="og:url" content="{{ page.url | absolute_url }}">
+	<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+	<meta property="og:image" content="{{ '/images/IMG_0287-200.jpg' | absolute_url }}">
+	<meta name="twitter:card" content="summary">
+
+	<link rel="stylesheet" href="{{ '/stylesheets/styles.css' | relative_url }}">
+	{% feed_meta %}
+</head>
+<body>
+	<div class="header">
+		<ul>
+			<li><a href="{{ '/' | relative_url }}#about">about</a></li>
+			{%- if site.posts.size > 0 %}
+			<li><a href="{{ '/' | relative_url }}#posts">posts</a></li>
+			{%- endif %}
+			<li><a href="{{ '/' | relative_url }}#publications">publications</a></li>
+			<li><a href="{{ '/' | relative_url }}#awards">honors &amp; awards</a></li>
+			<li><a href="{{ '/' | relative_url }}#teaching">teaching</a></li>
+			<!-- <li><a href="#reviewing">reviewing</a></li> -->
+			<li><a href="{{ '/' | relative_url }}#software">software</a></li>
+		</ul>
+	</div>
+
+	<div class="wrapper">
+{{ content }}
+	</div>
+
+	<!--[if !IE]><script>fixScale(document);</script><![endif]-->
+
+</body>
+</html>
