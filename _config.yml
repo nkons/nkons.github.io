@@ -2,6 +2,8 @@
 # Restart the local preview after changing this file.
 
 title: Nikolaos (Nikos) Konstantinou
+# Added to the homepage title, its link-preview title and its structured data.
+tagline: data engineering leader
 # Shown by search engines and in link previews (e.g. when the site is shared on LinkedIn).
 description: >-
   Homepage of Dr. Nikolaos (Nikos) Konstantinou, data engineering leader:
@@ -18,6 +20,7 @@ permalink: /posts/:title/
 markdown: kramdown
 plugins:
   - jekyll-feed
+  - jekyll-sitemap   # /sitemap.xml and /robots.txt, for search engines
 
 exclude:
   - README.md

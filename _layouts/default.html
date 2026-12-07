@@ -3,19 +3,45 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }} homepage{% endif %}</title>
+	{%- assign home_title = site.title | append: ", " | append: site.tagline %}
+	<title>{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ home_title }}{% endif %}</title>
 	{%- assign description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
 	<meta name="description" content="{{ description | escape }}">
 	<link rel="canonical" href="{{ page.url | absolute_url }}">
 
 	<!-- Link previews (LinkedIn, Facebook, X and others) -->
 	<meta property="og:site_name" content="{{ site.title | escape }}">
-	<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+	<meta property="og:title" content="{{ page.title | default: home_title | escape }}">
 	<meta property="og:description" content="{{ description | escape }}">
 	<meta property="og:url" content="{{ page.url | absolute_url }}">
 	<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 	<meta property="og:image" content="{{ '/images/IMG_0287-200.jpg' | absolute_url }}">
 	<meta name="twitter:card" content="summary">
+	{%- if page.url == "/" %}
+
+	<!-- Structured data for search engines: who this site is about -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Person",
+		"name": "Nikolaos Konstantinou",
+		"alternateName": "Nikos Konstantinou",
+		"honorificPrefix": "Dr.",
+		"jobTitle": {{ site.tagline | capitalize | jsonify }},
+		"url": {{ '/' | absolute_url | jsonify }},
+		"image": {{ '/images/IMG_0287-200.jpg' | absolute_url | jsonify }},
+		"alumniOf": {
+			"@type": "CollegeOrUniversity",
+			"name": "National Technical University of Athens",
+			"url": "https://www.ntua.gr"
+		},
+		"sameAs": [
+			"https://www.linkedin.com/in/nikolaoskonstantinou",
+			"https://scholar.google.com/citations?user=-lqOrHkAAAAJ"
+		]
+	}
+	</script>
+	{%- endif %}
 
 	<link rel="stylesheet" href="{{ '/stylesheets/styles.css' | relative_url }}">
 	{% feed_meta %}
