@@ -131,8 +131,10 @@ h2 {
     position: sticky;
   }
   .header ul {
-    padding: 0;
-    margin: 8px 0;
+    /* padding, not margin: a margin here would push the header 8px down,
+       and it would slide up 8px before sticking */
+    padding: 8px 0;
+    margin: 0;
   }
   .header ul li {
     font-size: medium;
@@ -142,9 +144,10 @@ h2 {
     margin-top: 0;
     padding: 0 15px 20px;
   }
-  p,
-  pre {
-    text-align: left;
+  /* justified text in a narrow column: hyphenate long words to avoid wide gaps */
+  p {
+    -webkit-hyphens: auto;
+    hyphens: auto;
   }
   ol,
   ul {
