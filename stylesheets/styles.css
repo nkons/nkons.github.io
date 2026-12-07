@@ -126,22 +126,21 @@ h2 {
 
 /* phones and small screens; the desktop layout above is unchanged */
 @media (max-width: 800px) {
+  /* the menu stays at the top while scrolling; compact enough for two lines */
   .header {
-    position: static;
+    position: sticky;
   }
   .header ul {
     padding: 0;
-    margin: 10px 0;
+    margin: 8px 0;
   }
   .header ul li {
-    padding: 4px 8px;
+    font-size: medium;
+    padding: 3px 6px;
   }
   .wrapper {
     margin-top: 0;
     padding: 0 15px 20px;
-  }
-  a.anchor {
-    top: 0;
   }
   p,
   pre {
