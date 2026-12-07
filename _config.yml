@@ -2,6 +2,10 @@
 # Restart the local preview after changing this file.
 
 title: Nikolaos (Nikos) Konstantinou
+# Shown by search engines and in link previews (e.g. when the site is shared on LinkedIn).
+description: >-
+  Homepage of Dr. Nikolaos (Nikos) Konstantinou, data engineering leader:
+  publications, awards, teaching and software.
 url: https://nkons.github.io
 baseurl: ""
 author: Nikolaos Konstantinou

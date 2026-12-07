@@ -20,6 +20,8 @@ Personal homepage of Nikos Konstantinou, served by GitHub Pages from the `master
 
 3. Write the post in Markdown below that (see `_drafts/example-post.md`).
 
+When the post is shared (e.g. on LinkedIn), the preview shows its first paragraph. To use a different summary, add `description: One sentence about the post.` under the title.
+
 The post appears at `/posts/my-first-post/` and in a "posts" section on the homepage, with a "posts" link in the menu. Readers can subscribe at `/feed.xml`.
 
 Files in `_drafts/` (no date in the name) are never published.
