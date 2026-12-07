@@ -53,8 +53,9 @@ a:active {
   outline: 0;
 }
 
-p,
-pre {
+/* justify all page content (paragraphs, lists, posts); the centred title
+   and the right-aligned lines set inline in index.html keep their alignment */
+.wrapper {
   text-align: justify;
 }
 
@@ -145,7 +146,7 @@ h2 {
     padding: 0 15px 20px;
   }
   /* justified text in a narrow column: hyphenate long words to avoid wide gaps */
-  p {
+  .wrapper {
     -webkit-hyphens: auto;
     hyphens: auto;
   }
