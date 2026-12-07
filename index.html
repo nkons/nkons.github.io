@@ -12,7 +12,7 @@ layout: default
 				I am a data engineering leader, with broad experience in software development. Between 2015 and 2021 I was with the <a href="http://www.manchester.ac.uk">University of Manchester</a>, <a href="http://www.cs.manchester.ac.uk">Department of Computer Science</a>, initially as a Research Fellow, then as a Lecturer (teaching). In 2018, I co-founded a startup, The Data Value Factory, helping data users obtain insights from data.  Between 2013 and 2015 I was a senior researcher with the <a href="http://mcwt.cn.ntua.gr">MCWT/NTUA Research Group</a> and a technical manager in the <a href="http://www.kallipos.gr">Hellenic Academic Ebooks</a> project, coordinated by the <a href="http://seab.gr">Hellenic Academic Libraries Link</a>. Before that, I was with the <a href="http://www.ekt.gr">National Documentation Centre</a>, part of the <a href="http://www.eie.gr">National Hellenic Research Foundation</a>; until 2011 I was with the Athens Information Technology, and until 2008 I worked in a number of  projects of the <a href="https://www.iccs.gr">Institute of Communication and Computer Systems</a>. My PhD and Diploma in Electrical and Computer Engineering (integrated Master's, 5 years) are from the <a href="http://www.ntua.gr">National Technical University of Athens</a>, <a href="http://www.ece.ntua.gr">School of Electrical and Computer Engineering</a>.
 			</p>
 			<p style="text-align: right;">
-				Find me on <a href="https://www.linkedin.com/in/nikolaoskonstantinou">linkedin</a>, <a href="http://scholar.google.gr/citations?user=-lqOrHkAAAAJ">google scholar</a>, and <a href="http://dblp.uni-trier.de/pers/hd/k/Konstantinou_0001:Nikolaos">dblp</a>.
+				Message me on <a href="https://www.linkedin.com/in/nikolaoskonstantinou">linkedin</a>, find me on <a href="http://scholar.google.gr/citations?user=-lqOrHkAAAAJ">google scholar</a>.
 			</p>
 
 			{%- if site.posts.size > 0 %}
@@ -484,6 +484,14 @@ layout: default
 					<a href="https://thedatavaluefactory.com/products/">Data Preparer</a> is a self-service, hands-off, data preparation/data wrangling platform. No programming or hand-crafting of rules is involved: Users can describe what they need, by providing data sources, a target structure, quality priorities and, optionally, example data. Data Preparer then explores how the data sources relate to each other and the target, and populates the target from the sources. Feedback can then be provided on the automatically produced result or priorities can be revised, and Data Preparer will derive a new result. A free trial version can be used for business evaluation purposes.
 				</li>-->
 				<li>
+					<a href="https://github.com/nkons/etl-resilient-notimestamps">ETL-Resilient-NoTimestamps</a> is a production-grade incremental ETL pipeline that keeps a PostgreSQL table in step with a public ArcGIS feature service that has no change tracking. It ran daily as a Cloud Run Job on Google Cloud, with all its infrastructure in Terraform, keyless CI/CD with automatic rollback, and tested alerting.
+				</li>
+
+				<li>
+					<a href="https://github.com/nkons/pubmed-llm-extraction">PubMed LLM Extraction</a> is an API-triggered pipeline that scrapes PubMed, uses an LLM to extract diseases, treatments, pathogens and resistance genes from the abstracts, and turns the results into CSV files and an Excel workbook of charts, with a case study on carbapenem resistance.
+				</li>
+
+				<li>
 					The <a href="https://github.com/nkons/r2rml-parser">R2RML Parser</a> is a tool that can export relational database contents as RDF graphs, based on an R2RML mapping document.
 				</li>
 
@@ -496,7 +504,7 @@ layout: default
 				</li>
 
 				<li>
-					<a name="expowave"></a><a href="code/expowave.zip">Expowave</a> is a theoretical framewrok that simulates an RFID reader network that is scheduled using Expowave, an algorithm introduced and analyzed <a href="http://dx.doi.org/10.1109/TCOMM.2011.112811.100142">here</a>. You can use RandomGraphGenerator.java to produce random graphs that will have a probability <i>d</i> of being connected to each other. The randomly-generated included graph names denote the number of nodes and <i>d</i>. In order to perform simulation experiments, you have to tweak Simulation.java according to your needs. In short, you can obtain simulation measurements about a node, about the whole graph, or mean measurements about the whole graph as σ (RFID tag birth probability) increases, for each iteration.
+					<a name="expowave"></a><a href="code/expowave.zip">Expowave</a> is a theoretical framework that simulates an RFID reader network that is scheduled using Expowave, an algorithm introduced and analyzed <a href="http://dx.doi.org/10.1109/TCOMM.2011.112811.100142">here</a>. You can use RandomGraphGenerator.java to produce random graphs that will have a probability <i>d</i> of being connected to each other. The randomly-generated included graph names denote the number of nodes and <i>d</i>. In order to perform simulation experiments, you have to tweak Simulation.java according to your needs. In short, you can obtain simulation measurements about a node, about the whole graph, or mean measurements about the whole graph as σ (RFID tag birth probability) increases, for each iteration. The source code is also on <a href="https://github.com/nkons/expowave">GitHub</a>.
 				</li>
 
 				<li>
@@ -505,6 +513,14 @@ layout: default
 
 				<li>
 					This java implementation of the board game Score4 (see <a href="http://en.wikipedia.org/wiki/Connect_Four">wikipedia entry</a>) was accomplished in collaboration with <a href="http://www.dblab.ece.ntua.gr/~pbour/">Panagiotis Bouros</a> during university. You can play either with another person or with the computer. You can download the <a href="code/score4-source.zip">source code</a> and the <a href="code/score4-game.zip">executable jar file</a>.
+				</li>
+
+				<li>
+					<a href="https://github.com/nkons/starwords">StarWords</a> is a hangman word game in Greek and English for MS-DOS, written in QBasic in 1996-1998. The original code is compiled with QB64 Phoenix Edition, so you can play it on Windows, macOS and Linux, or in the browser with Docker.
+				</li>
+
+				<li>
+					<a href="https://github.com/nkons/cyberpang">CyberPang</a> is a ball-popping arcade game for MS-DOS, written in Turbo Pascal in 1998-2000. The original code is compiled with Free Pascal, so you can play it on Windows and Linux, or in the browser with Docker.
 				</li>
 			</ol>
 
