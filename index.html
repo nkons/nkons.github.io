@@ -1,23 +1,6 @@
-<!doctype html>
-<html>
-<head>
-	<meta charset="utf-8">
-	<title>Nikolaos (Nikos) Konstantinou homepage</title>
-	<link rel="stylesheet" href="stylesheets/styles.css">
-</head>
-<body>
-	<div class="header">
-		<ul>
-			<li><a href="#about">about</a></li>
-			<li><a href="#publications">publications</a></li>
-			<li><a href="#awards">honors &amp; awards</a></li>
-			<li><a href="#teaching">teaching</a></li>
-			<!-- <li><a href="#reviewing">reviewing</a></li> -->
-			<li><a href="#software">software</a></li>
-		</ul>
-	</div>
-
-	<div class="wrapper">
+---
+layout: default
+---
 			<div class="title">
 				<h1>Dr. Nikolaos (Nikos) Konstantinou</h1>
 				<h2>THG</h2>
@@ -32,6 +15,17 @@
 			<p style="text-align: right;">
 				Find me on <a href="https://www.linkedin.com/in/nikolaoskonstantinou">linkedin</a>, <a href="http://scholar.google.gr/citations?user=-lqOrHkAAAAJ">google scholar</a>, and <a href="http://dblp.uni-trier.de/pers/hd/k/Konstantinou_0001:Nikolaos">dblp</a>.
 			</p>
+
+			{%- if site.posts.size > 0 %}
+
+			<h2><a class="anchor" name="posts"></a>posts</h2>
+
+			<ul>
+				{%- for post in site.posts %}
+				<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a>, {{ post.date | date_to_long_string: "ordinal", "US" }}</li>
+				{%- endfor %}
+			</ul>
+			{%- endif %}
 
 			<h2>
 				<a class="anchor" name="publications"></a>publications
@@ -523,26 +517,3 @@
 			<p></p>
 			<div style="text-align: right; font-size: small;">page last updated on September 18th, 2026.</div>
 			<p></p>
-	</div>
-
-	<!--[if !IE]><script>fixScale(document);</script><![endif]-->
-
-	<script>
-		(function(i, s, o, g, r, a, m) {
-			i['GoogleAnalyticsObject'] = r;
-			i[r] = i[r] || function() {
-				(i[r].q = i[r].q || []).push(arguments)
-			}, i[r].l = 1 * new Date();
-			a = s.createElement(o), m = s.getElementsByTagName(o)[0];
-			a.async = 1;
-			a.src = g;
-			m.parentNode.insertBefore(a, m)
-		})(window, document, 'script',
-				'//www.google-analytics.com/analytics.js', 'ga');
-
-		ga('create', 'UA-74444309-1', 'auto');
-		ga('send', 'pageview');
-	</script>
-
-</body>
-</html>

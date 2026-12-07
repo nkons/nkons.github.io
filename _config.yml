@@ -1,0 +1,23 @@
+# GitHub Pages builds this site with Jekyll on every push to master.
+# Restart the local preview after changing this file.
+
+title: Nikolaos (Nikos) Konstantinou
+url: https://nkons.github.io
+baseurl: ""
+author: Nikolaos Konstantinou
+timezone: Europe/London
+
+# Posts live in _posts/ and are published at /posts/<title>/.
+# Unfinished posts go in _drafts/ and are never published.
+permalink: /posts/:title/
+
+markdown: kramdown
+plugins:
+  - jekyll-feed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - preview.sh
+  - vendor

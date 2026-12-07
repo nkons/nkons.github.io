@@ -115,3 +115,11 @@ h2 {
   font-size: larger;
   text-align: center;
 }
+
+/* blog posts */
+.post img {
+  max-width: 100%;
+}
+.post pre {
+  overflow-x: auto;
+}
