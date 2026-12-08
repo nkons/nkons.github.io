@@ -35,4 +35,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - preview.sh
+  - test.sh   # the tests are for this repo only, not the site
+  - test
   - vendor
