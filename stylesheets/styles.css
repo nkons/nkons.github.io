@@ -92,6 +92,23 @@ h2 {
   text-decoration: none;
 }
 
+/* the menu link of the section on screen; set by the script in
+   _layouts/default.html. An underline, not a border, so nothing shifts */
+.header ul li a.current {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* menu links glide to their section instead of jumping, unless the
+   visitor's system is set to reduce motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 .wrapper {
   max-width: 750px;
   margin: 0 auto;

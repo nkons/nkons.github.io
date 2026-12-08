@@ -67,5 +67,51 @@
 
 	<!--[if !IE]><script>fixScale(document);</script><![endif]-->
 
+<script>
+// Underline the menu link of the section on screen (styled as
+// .header a.current). Only the homepage has these sections, so on
+// other pages this does nothing.
+(function () {
+	var header = document.querySelector('.header');
+	var sections = [];
+	header.querySelectorAll('a[href*="#"]').forEach(function (link) {
+		var anchor = document.getElementsByName(link.hash.slice(1))[0];
+		if (anchor) sections.push({ link: link, heading: anchor.parentNode });
+	});
+	if (!sections.length) return;
+
+	function update() {
+		// the current section is the last one whose heading has
+		// scrolled up to just below the menu
+		var line = header.getBoundingClientRect().bottom + 20;
+		var current = sections[0];
+		sections.forEach(function (s) {
+			if (s.heading.getBoundingClientRect().top <= line) current = s;
+		});
+		// the last section may be too short for its heading to reach
+		// the menu, so at the bottom of the page it counts as current
+		var root = document.documentElement;
+		if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
+			current = sections[sections.length - 1];
+		}
+		sections.forEach(function (s) {
+			var on = s === current;
+			s.link.classList.toggle('current', on);
+			if (on) s.link.setAttribute('aria-current', 'location');
+			else s.link.removeAttribute('aria-current');
+		});
+	}
+
+	var queued = false;
+	window.addEventListener('scroll', function () {
+		if (queued) return;
+		queued = true;
+		requestAnimationFrame(function () { queued = false; update(); });
+	}, { passive: true });
+	window.addEventListener('resize', update);
+	update();
+})();
+</script>
+
 </body>
 </html>
