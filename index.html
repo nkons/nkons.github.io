@@ -5,6 +5,8 @@ layout: default
 				<h1>Dr. Nikolaos (Nikos) Konstantinou</h1>
 			</div>
 
+			<p class="cta"><a href="#contact">contact me</a></p>
+
 			<h2><a class="anchor" name="about"></a>about</h2>
 
 			<p style="margin-left: 25px;">
@@ -530,5 +532,165 @@ layout: default
 			</div>
 
 			<p></p>
-			<div style="text-align: right; font-size: small;">page last updated on December 7th, 2026.</div>
+			<div style="text-align: right; font-size: small;">page last updated on December 8th, 2026.</div>
 			<p></p>
+
+			<!-- the contact form, in a window over the page; "Contact me" and the
+			     menu's "contact" open it (see the script below) -->
+			<dialog class="contact-dialog" aria-labelledby="contact-title">
+				<div class="contact-window">
+					<button type="button" class="close" aria-label="Close">&times;</button>
+					<h2 id="contact-title">contact</h2>
+
+					<form class="contact" action="https://api.web3forms.com/submit" method="POST">
+						<!-- public by design: this key only lets people send messages to me -->
+						<input type="hidden" name="access_key" value="6f511de4-504e-4cd7-b9e2-304de19d330a">
+						<input type="hidden" name="from_name" value="nkons.github.io">
+						<input type="hidden" name="subject" value="Message from nkons.github.io">
+
+						<label for="contact-name">name</label>
+						<input id="contact-name" type="text" name="name" autocomplete="name" required>
+
+						<label for="contact-email">email</label>
+						<input id="contact-email" type="email" name="email" autocomplete="email" required>
+
+						<label for="contact-message">message</label>
+						<textarea id="contact-message" name="message" rows="6" required></textarea>
+
+						<div class="h-captcha" data-captcha="true"></div>
+						<button type="submit">send</button>
+						<p class="form-status" role="status" aria-live="polite"></p>
+					</form>
+					<p class="form-note">
+						You can also message me on <a href="https://www.linkedin.com/in/nikolaoskonstantinou">linkedin</a>.
+					</p>
+					<p class="form-privacy">
+						Messages reach me through Web3Forms, with spam checks by hCaptcha; see the <a href="https://web3forms.com/privacy">Web3Forms</a> and <a href="https://www.hcaptcha.com/privacy">hCaptcha</a> privacy policies.
+					</p>
+				</div>
+			</dialog>
+			<script>
+			// Open the contact window from links to #contact, close it with its X,
+			// Escape or a click outside it, and send the form without leaving the page.
+			(function () {
+				var dialog = document.querySelector('dialog.contact-dialog');
+				var form = dialog.querySelector('form.contact');
+				// the captcha box follows the page's dark colours; this must run
+				// before the Web3Forms script below draws it
+				if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) {
+					form.querySelector('.h-captcha').setAttribute('data-theme', 'dark');
+				}
+				if (!dialog.show || !window.fetch) return;
+				var status = form.querySelector('.form-status');
+				// show a message under the send button; errors are styled as such
+				function say(text, isError) {
+					status.textContent = text;
+					status.classList.toggle('error', !!isError);
+				}
+				var button = form.querySelector('button[type="submit"]');
+
+				// The browser's own email check lets through addresses such as
+				// "name@example" or "name..x@example.com"; this asks for a full one:
+				// dot-separated name parts, @, and a domain ending in .com or similar
+				// (letters only, or xn-- for international ones such as .рф).
+				// The form won't send until it matches, and says why.
+				var email = document.getElementById('contact-email');
+				var fullAddress = /^[^\s@.]+(\.[^\s@.]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+([a-z]{2,}|xn--[a-z0-9-]*[a-z0-9])$/i;
+				email.addEventListener('input', function () {
+					var ok = !email.value || fullAddress.test(email.value);
+					email.setCustomValidity(ok ? '' : 'Please enter a full email address, like name@example.com.');
+				});
+
+				// Not showModal(): that would put hCaptcha's picture puzzle, which it
+				// adds at the end of the page, behind the window where it can't be
+				// clicked. Instead the menu and page are made inert while the window
+				// is open, and the window moves out of the page so it stays usable.
+				var page = document.querySelectorAll('.header, .wrapper');
+				var header = page[0];
+				document.body.appendChild(dialog);
+				var opener = null;
+
+				function open() {
+					if (dialog.open) return;
+					opener = document.activeElement;
+					say('');
+					page.forEach(function (el) { el.inert = true; });
+					// the page's scrollbar goes while the window is open; the fixed
+					// menu would widen into its place and shift, so hold its width
+					header.style.width = header.clientWidth + 'px';
+					dialog.show();
+					document.getElementById('contact-name').focus();
+				}
+				dialog.addEventListener('close', function () {
+					page.forEach(function (el) { el.inert = false; });
+					header.style.width = '';
+					if (opener) opener.focus({ preventScroll: true });
+					// arriving from another page's menu leaves #contact in the address
+					if (location.hash === '#contact') {
+						history.replaceState(null, '', location.pathname + location.search);
+					}
+				});
+
+				document.querySelectorAll('a[href$="#contact"]').forEach(function (link) {
+					link.addEventListener('click', function (event) {
+						event.preventDefault();
+						open();
+					});
+				});
+				// arriving at /#contact, or going back or forward to it
+				function openIfAsked() {
+					if (location.hash === '#contact') open();
+				}
+				openIfAsked();
+				window.addEventListener('hashchange', openIfAsked);
+
+				dialog.querySelector('.close').addEventListener('click', function () { dialog.close(); });
+				document.addEventListener('keydown', function (event) {
+					if (event.key === 'Escape' && dialog.open) dialog.close();
+				});
+				// the dialog element is the dimmed area around the window, so a click
+				// on it is a click outside; a drag that starts inside (selecting text
+				// in a field) and ends outside doesn't count
+				var pressedOutside = false;
+				dialog.addEventListener('mousedown', function (event) {
+					pressedOutside = event.target === dialog;
+				});
+				dialog.addEventListener('click', function (event) {
+					if (pressedOutside && event.target === dialog) dialog.close();
+				});
+
+				form.addEventListener('submit', function (event) {
+					event.preventDefault();
+					// the browser checks the required fields, but not the captcha
+					var captcha = form.querySelector('[name="h-captcha-response"]');
+					if (captcha && !captcha.value) {
+						say('Please tick the "I am human" box first.', true);
+						return;
+					}
+					button.disabled = true;
+					say('Sending…');
+					fetch(form.action, {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+						body: JSON.stringify(Object.fromEntries(new FormData(form)))
+					}).then(function (response) {
+						return response.json().then(function (result) {
+							if (!response.ok || !result.success) {
+								throw new Error(result.message || 'status ' + response.status);
+							}
+						});
+					}).then(function () {
+						form.reset();
+						say("Thank you for getting in touch. I'll reply as soon as I can.");
+					}).catch(function (error) {
+						console.error('contact form:', error);
+						say('Sorry, that did not send. Please try again, or message me on linkedin.', true);
+					}).finally(function () {
+						button.disabled = false;
+						// a captcha answer works only once, so ask again for the next message
+						if (window.hcaptcha) hcaptcha.reset();
+					});
+				});
+			})();
+			</script>
+			<script src="https://web3forms.com/client/script.js" async defer></script>

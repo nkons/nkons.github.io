@@ -6,6 +6,8 @@
   --link-hover: black;
   --header-bg: white;
   --border: black;
+  --backdrop: rgba(0, 0, 0, 0.5);   /* dims the page behind the contact window */
+  --error: #b00020;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -16,6 +18,8 @@
     --link-hover: #ffffff;
     --header-bg: #1b1b1b;
     --border: #3d3d3d;
+    --backdrop: rgba(0, 0, 0, 0.7);
+    --error: #ff8a80;
   }
 }
 
@@ -101,6 +105,19 @@ h2 {
   text-underline-offset: 5px;
 }
 
+/* "contact" in the menu looks like a button, set apart from the section
+   links, since it opens the contact window instead of going somewhere */
+.header ul li a.button {
+  padding: 4px 12px;
+  color: var(--bg);
+  background-color: var(--link);
+  border-radius: 4px;
+}
+.header ul li a.button:hover {
+  color: var(--bg);
+  background-color: var(--link-hover);
+}
+
 /* menu links glide to their section instead of jumping, unless the
    visitor's system is set to reduce motion */
 @media (prefers-reduced-motion: no-preference) {
@@ -132,6 +149,133 @@ h2 {
   font-weight: normal;
   font-size: larger;
   text-align: center;
+}
+
+/* "contact me" under the name; it opens the contact window. An outlined
+   button, quieter than the filled "contact" in the menu, so the two don't
+   compete on the first screen */
+.cta {
+  text-align: center;
+  font-size: large;
+}
+.cta a {
+  display: inline-block;
+  padding: 4px 16px;
+  border: 1px solid var(--link);
+  border-radius: 4px;
+}
+.cta a:hover {
+  color: var(--link-hover);
+  border-color: var(--link-hover);
+  text-decoration: none;
+}
+
+/* the contact window, opened by the script at the end of index.html. The
+   dialog element is the dimmed area around the window, so a click on it is
+   a click outside the window */
+dialog.contact-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;   /* above the menu */
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 15px;
+  border: 0;
+  overflow-y: auto;
+  color: var(--text);
+  background: var(--backdrop);
+}
+dialog.contact-dialog[open] {
+  display: flex;
+}
+/* the page behind stays still while the window is open; the gutter keeps it
+   from shifting sideways when its scrollbar goes */
+html:has(dialog.contact-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.contact-window {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 550px;
+  margin: auto;   /* centred; scrolls from the top when taller than the screen */
+  padding: 20px 25px 5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.contact-window .close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: xx-large;
+  line-height: 1;
+  color: var(--text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.contact-window .close:hover {
+  color: var(--link);
+}
+
+/* the contact form: labels above fields, in the page's colours so dark mode
+   works */
+form.contact label {
+  display: block;
+  margin: 10px 0 3px;
+}
+form.contact input,
+form.contact textarea,
+form.contact button {
+  font: inherit;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
+form.contact input,
+form.contact textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 6px;
+}
+form.contact textarea {
+  resize: vertical;
+}
+/* room for the captcha box before its script draws it, so nothing jumps */
+form.contact .h-captcha {
+  min-height: 78px;
+  margin: 15px 0 10px;
+}
+form.contact button {
+  padding: 4px 20px;
+  color: var(--link);
+  cursor: pointer;
+}
+form.contact button:hover {
+  color: var(--link-hover);
+}
+form.contact button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+/* a problem sending (marked by the script in index.html): red, with a bar
+   beside it, so it doesn't read like the rest of the text */
+.form-status.error {
+  color: var(--error);
+  border-left: 3px solid var(--error);
+  padding-left: 8px;
+}
+
+/* the privacy line under the form, smaller than the LinkedIn line above it */
+.form-privacy {
+  font-size: small;
 }
 
 /* blog posts */
