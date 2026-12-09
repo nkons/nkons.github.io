@@ -80,13 +80,37 @@ def test_reduced_motion(b):
     check(b.js(UNDERLINED) == ['teaching'] and b.js('scrollY') > 0, 'teaching is reached at once')
 
 
+MENU_LINES = """[...document.querySelectorAll('.header li')].map(li => li.getBoundingClientRect().top)
+    .sort((a, b) => a - b).filter((top, i, tops) => i === 0 || top - tops[i - 1] > 5).length"""
+# How far the contact button's top edge is below the underline of a link on the
+# menu line above it (the underline is 5px below the text's baseline and 2px
+# thick: .header a.current in styles.css); null when nothing is above it.
+BUTTON_CLEARANCE = """(() => {
+  const button = document.querySelector('.header a.button').getBoundingClientRect();
+  const canvas = document.createElement('canvas').getContext('2d');
+  const gaps = [...document.querySelectorAll('.header li a:not(.button)')].map(a => {
+    const r = a.getBoundingClientRect();
+    if (r.bottom > button.top + 8 || r.right <= button.left || r.left >= button.right) return null;
+    canvas.font = getComputedStyle(a).font;
+    const m = canvas.measureText(a.textContent);
+    const baseline = r.top + (r.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+    return button.top - (baseline + 7);
+  }).filter(gap => gap !== null);
+  return gaps.length ? Math.min(...gaps) : null;
+})()"""
+
+
 def test_phone_menu(b):
     print('\nphone menu')
-    for width in (320, 360, 375, 390, 412, 430):
-        b.load(SITE, width, 800, True)
-        lines = b.js("new Set([...document.querySelectorAll('.header li')].map(li => Math.round(li.getBoundingClientRect().top))).size")
-        check(lines <= 2, f'fits on two lines at {width}px wide', f'{lines} lines')
-        check(not b.js("document.documentElement.scrollWidth > innerWidth"), f'no sideways scrolling at {width}px wide')
+    for width, phone in ((320, True), (360, True), (375, True), (390, True), (412, True), (430, True),
+                         (490, False), (540, False)):
+        where = f'{width}px wide' + ('' if phone else ' window')
+        b.load(SITE, width, 800, phone)
+        check(b.js(MENU_LINES) <= 2, f'fits on two lines at {where}', f'{b.js(MENU_LINES)} lines')
+        check(not b.js("document.documentElement.scrollWidth > innerWidth"), f'no sideways scrolling at {where}')
+        clearance = b.js(BUTTON_CLEARANCE)
+        check(clearance is None or clearance >= 3, f'the contact button stays clear of the underline above it at {where}',
+              f'{clearance:.1f}px' if clearance is not None else None)
 
 
 WINDOW = """(() => {

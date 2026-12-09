@@ -302,6 +302,18 @@ form.contact button:disabled {
     padding: 8px 0;
     margin: 0;
   }
+  /* when the menu wraps onto two lines, space between them keeps the contact
+     button clear of the underline on the line above. Flex, so the space is
+     only between lines (a one-line menu is unchanged); the gap between items
+     is the width of the space that separated them before */
+  .header ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    row-gap: 10px;
+    column-gap: 0.28em;
+  }
   .header ul li {
     font-size: medium;
     padding: 3px 6px;
