@@ -45,10 +45,14 @@ a {
 a:hover {
   text-decoration: underline;
 }
+/* a jump to a section puts its heading 20px below the menu. The menu's height
+   changes with the screen width, and when the menu wraps onto two lines, so
+   the script in _layouts/default.html keeps it in --menu-height; 50px (the
+   desktop menu) until then, or without JavaScript */
 a.anchor {
   display: block;
   position: relative;
-  top: -70px;
+  top: calc(-20px - var(--menu-height, 50px));
 }
 a:focus {
   outline: thin dotted;

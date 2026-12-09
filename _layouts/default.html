@@ -74,6 +74,17 @@
 // other pages this does nothing.
 (function () {
 	var header = document.querySelector('.header');
+	var root = document.documentElement;
+
+	// a jump to a section puts its heading just below the menu (a.anchor in
+	// styles.css), which needs the menu's height: it changes with the screen
+	// width, and when the menu wraps onto two lines
+	function measureMenu() {
+		root.style.setProperty('--menu-height', header.clientHeight + 'px');
+	}
+	measureMenu();
+	window.addEventListener('resize', measureMenu);
+
 	var sections = [];
 	header.querySelectorAll('a[href*="#"]').forEach(function (link) {
 		var anchor = document.getElementsByName(link.hash.slice(1))[0];
@@ -83,15 +94,15 @@
 
 	function update() {
 		// the current section is the last one whose heading has
-		// scrolled up to just below the menu
-		var line = header.getBoundingClientRect().bottom + 20;
+		// scrolled up to just below the menu; a jump puts it 20px below,
+		// and the extra 10px leaves room for rounding
+		var line = header.getBoundingClientRect().bottom + 30;
 		var current = sections[0];
 		sections.forEach(function (s) {
 			if (s.heading.getBoundingClientRect().top <= line) current = s;
 		});
 		// the last section may be too short for its heading to reach
 		// the menu, so at the bottom of the page it counts as current
-		var root = document.documentElement;
 		if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
 			current = sections[sections.length - 1];
 		}

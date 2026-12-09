@@ -15,6 +15,7 @@ from cdp import Browser
 SITE = os.environ.get('SITE_URL', 'http://127.0.0.1:4000/')
 DESKTOP = (1280, 800, False)
 PHONE = (390, 844, True)
+NARROW = (700, 800, False)   # a narrow window: the phone layout, with the menu on one line
 
 failures = []
 
@@ -26,7 +27,7 @@ def check(ok, what, detail=None):
 
 
 def size_name(size):
-    return 'phone' if size[2] else 'desktop'
+    return {DESKTOP: 'desktop', PHONE: 'phone', NARROW: 'narrow window'}.get(size, f'{size[0]}px wide')
 
 
 def no_errors(b, where):
@@ -54,7 +55,7 @@ def test_menu(b, size):
         heading = b.js(f"document.getElementsByName('{anchor}')[0].parentNode.getBoundingClientRect().top")
         menu = b.js("document.querySelector('.header').getBoundingClientRect().bottom")
         at_bottom = b.js("innerHeight + scrollY >= document.documentElement.scrollHeight - 2")
-        check(menu - 5 <= heading <= menu + 40 or at_bottom, f'{label}: lands just below the menu',
+        check(menu + 10 <= heading <= menu + 30 or at_bottom, f'{label}: lands just below the menu',
               f'heading at {heading:.0f}px, menu ends at {menu:.0f}px')
         check(b.js(UNDERLINED) == [label], f'{label}: only {label} is underlined', b.js(UNDERLINED))
     b.js("""(() => { const top = n => document.getElementsByName(n)[0].parentNode.getBoundingClientRect().top + scrollY;
@@ -318,7 +319,7 @@ def main():
     b = Browser(int(os.environ.get('CDP_PORT', 9222)))
     # nothing may reach Web3Forms: hold any request to it that a test doesn't answer
     b.call('Fetch.enable', patterns=[{'urlPattern': '*api.web3forms.com/submit*'}])
-    for size in (DESKTOP, PHONE):
+    for size in (DESKTOP, PHONE, NARROW):
         test_menu(b, size)
     test_reduced_motion(b)
     test_phone_menu(b)
